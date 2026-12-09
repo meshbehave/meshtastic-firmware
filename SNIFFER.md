@@ -5,13 +5,15 @@ This branch (`traceroute-sniffer`) is a minimal patch on top of the upstream
 
 It makes `meshtasticd` forward **all traceroute packets passing through your
 node** to any connected client (phone app, Python script, etc.), not just ones
-addressed to you. One ~5-line change.
+addressed to you. Eight lines in `updateRoute()`.
 
 ---
 
 ## What changed
 
-**`src/modules/TraceRouteModule.cpp`** — `alterReceivedProtobuf()`:
+**`src/modules/TraceRouteModule.cpp`** — `updateRoute()` (Router calls this
+before dispatch; `alterReceivedProtobuf` was removed upstream in
+[meshtastic/firmware#12478](https://github.com/meshtastic/firmware/pull/12478)):
 
 ```cpp
 // Forward passing traceroute packets to connected client (sniffer mode).
